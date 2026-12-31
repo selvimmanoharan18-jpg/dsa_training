@@ -1,0 +1,401 @@
+ockgowtham N
+14:08
+ArrayList<Integer> list = new ArrayList<>();
+
+// Add Elements
+list.add(10);
+list.add(1, 20);
+list.addAll(list2);
+
+// Access Element
+list.get(0);
+
+// Update Element
+list.set(1, 100);
+
+// Remove Elements
+list.remove(2);
+
+// Search
+list.contains(20);
+list.indexOf(20);
+list.lastIndexOf(20);
+
+// Information
+list.size();
+list.isEmpty();
+
+// Clear List
+list.clear();
+
+// Sorting
+Collections.sort(list);
+Collections.reverse(list);
+
+';.'
+// Get Sub List
+list.subList(1, 4);
+LinkedList
+
+LinkedList<Integer> list = new LinkedList<>();
+
+// Add Elements
+list.add(10);
+list.add(20);
+list.add(1, 15);
+list.addFirst(5);
+list.addLast(25);
+
+
+// Access Elements
+list.get(0);
+list.getFirst();
+list.getLast();
+
+// Update Element
+list.set(1, 100);
+
+// Remove Elements
+list.remove();
+list.remove(2);
+list.removeFirst();
+list.removeLast();
+
+// Queue Methods
+list.offer(30);(add element)
+list.peek();
+list.poll();
+
+// Search
+list.contains(20);
+list.indexOf(20);
+list.lastIndexOf(20);
+
+// Information
+list.size();
+list.isEmpty();
+
+// Clear List
+list.clear();
+Stack
+
+Stack<Integer> stack = new Stack<>();
+
+// Add Element
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+// Access Top Element
+stack.peek();
+
+// Remove Top Element
+stack.pop();
+
+// Search Element
+stack.search(20);
+stack.contains(20);
+
+// Information
+stack.size();
+stack.isEmpty();
+
+// Clear Stack
+stack.clear();
+HashSet
+
+HashSet<Integer> set = new HashSet<>();
+
+// Add Elements
+set.add(10);
+set.add(20);
+set.add(30);
+set.addAll(set2);
+
+// Remove Elements
+set.remove(20);
+set.removeAll(set2);
+
+// Search
+set.contains(10);
+
+// Information
+set.size();
+set.isEmpty();
+
+// Clear Set
+set.clear();
+
+// Convert to Array
+set.toArray();
+
+Rockgowtham N
+14:09
+LinkedHashSet
+
+LinkedHashSet<Integer> set = new LinkedHashSet<>();
+
+// Add Elements
+set.add(10);
+set.add(20);
+set.add(30);
+set.addAll(set2);
+
+// Remove Elements
+set.remove(20);
+set.removeAll(set2);
+
+// Search
+set.contains(10);
+
+// Information
+set.size();
+set.isEmpty();
+
+// Clear Set
+set.clear();
+
+// Convert to Array
+set.toArray();
+TreeSet
+
+TreeSet<Integer> set = new TreeSet<>();
+
+// Add Elements
+set.add(10);
+set.add(20);
+set.add(30);
+set.addAll(set2);
+
+// Access Elements
+set.first();
+set.last();
+
+// Navigation Methods
+set.higher(20);
+set.lower(20);
+set.ceiling(20);
+set.floor(20);
+
+// Remove Elements
+set.remove(20);
+set.pollFirst();
+set.pollLast();
+
+// Search
+set.contains(10);
+
+// Subset Methods
+set.headSet(20);
+set.tailSet(20);
+set.subSet(10, 30);
+
+// Information
+set.size();
+set.isEmpty();
+
+// Clear Set
+set.clear();
+PriorityQueue
+
+PriorityQueue<Integer> queue = new PriorityQueue<>();
+
+// Add Elements
+queue.add(10);
+queue.add(20);
+queue.add(30);
+queue.offer(40);
+
+// Access Head Element
+queue.peek();
+queue.element();
+
+// Remove Head Element
+queue.poll();
+queue.remove();
+
+// Search
+queue.contains(20);
+
+// Information
+queue.size();
+queue.isEmpty();
+
+// Clear Queue
+queue.clear();
+
+// Convert to Array
+queue.toArray();
+ArrayDeque
+
+ArrayDeque<Integer> deque = new ArrayDeque<>();
+
+// Add Elements
+deque.add(10);
+deque.addFirst(5);
+deque.addLast(20);
+deque.offer(30);
+deque.offerFirst(1);
+deque.offerLast(40);
+
+// Access Elements
+deque.getFirst();
+deque.getLast();
+deque.peek();
+deque.peekFirst();
+deque.peekLast();
+
+// Remove Elements
+deque.remove();
+deque.removeFirst();
+deque.removeLast();
+deque.poll();
+deque.pollFirst();
+deque.pollLast();
+
+// Stack Operations
+deque.push(100);
+deque.pop();
+
+// Search
+deque.contains(20);
+
+// Information
+deque.size();
+deque.isEmpty();
+
+// Clear Deque
+deque.clear();
+HashMap
+
+HashMap<Integer, String> map = new HashMap<>();
+
+// Add Key-Value Pairs
+map.put(1, "Apple");
+map.put(2, "Banana");
+map.putIfAbsent(3, "Mango");
+map.putAll(map2);
+
+// Access Values
+map.get(1);
+map.getOrDefault(4, "Not Found");
+
+// Update Value
+map.replace(2, "Orange");
+map.replace(1, "Apple", "Grapes");
+
+// Remove Entries
+map.remove(2);
+map.remove(1, "Grapes");
+
+// Search
+map.containsKey(1);
+map.containsValue("Apple");
+
+// Get Keys, Values, Entries
+map.keySet();
+map.values();
+map.entrySet();
+
+// Information
+
+map.size();
+map.isEmpty();
+
+// Clear Map
+map.clear();
+
+// Traversal
+map.forEach((key, value) -> System.out.println(key + " : " + value));
+
+Rockgowtham N
+14:10
+LinkedHashMap
+
+LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+
+// Add Key-Value Pairs
+map.put(1, "Apple");
+map.put(2, "Banana");
+map.putIfAbsent(3, "Mango");
+map.putAll(map2);
+
+// Access Values
+map.get(1);
+map.getOrDefault(4, "Not Found");
+
+// Update Value
+map.replace(2, "Orange");
+map.replace(1, "Apple", "Grapes");
+
+// Remove Entries
+map.remove(2);
+map.remove(1, "Grapes");
+
+// Search
+map.containsKey(1);
+map.containsValue("Apple");
+
+// Get Keys, Values, Entries
+map.keySet();
+map.values();
+map.entrySet();
+
+// Information
+map.size();
+map.isEmpty();
+
+// Clear Map
+map.clear();
+
+// Traversal
+map.forEach((key, value) -> System.out.println(key + " : " + value));
+TreeMap
+
+TreeMap<Integer, String> map = new TreeMap<>();
+
+// Add Key-Value Pairs
+map.put(1, "Apple");
+map.put(2, "Banana");
+map.put(3, "Mango");
+map.putIfAbsent(4, "Orange");
+map.putAll(map2);
+
+// Access Values
+map.get(1);
+map.getOrDefault(5, "Not Found");
+
+// Update Value
+map.replace(2, "Grapes");
+map.replace(1, "Apple", "Pineapple");
+
+// Remove Entries
+map.remove(2);
+map.remove(1, "Pineapple");
+
+// Search
+map.containsKey(1);
+map.containsValue("Mango");
+
+// Navigation Methods
+map.firstKey();
+map.lastKey();
+map.higherKey(2);
+map.lowerKey(2);
+map.ceilingKey(2);
+map.floorKey(2);
+
+// Get Keys, Values, Entries
+map.keySet();
+map.values();
+map.entrySet();
+
+// Information
+map.size();
+map.isEmpty();
+
+// Clear Map
+map.clear();
+
+// Traversal
+map.forEach((key, value) -> System.out.println(key + " : " + value));
