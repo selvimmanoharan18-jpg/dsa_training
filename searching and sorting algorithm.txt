@@ -1,0 +1,287 @@
+LINEAR SEARCH:
+
+import java.util.*;
+public class Main
+{
+    //LINEAR SEARCH
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int[] arr=new int[n];
+		for(int i=0;i<=n-1;i++)
+		{
+		    arr[i]=sc.nextInt();
+		}
+		int searchElement=sc.nextInt();
+		for(int i=0;i<=n-1;i++)
+		{
+		    if(arr[i]==searchElement)
+		    {
+		        System.out.println(searchElement + " is found at index "+i);
+		        return;
+		    }
+		}
+		System.out.println("NOT FOUND");
+	}
+}
+BINARY SEARCH(ITERATIVE APPROACH):
+
+import java.util.*;
+public class Main
+{
+    //BINARY SEARCH---->Only for Sorted Array.(ITERATIVE APPROACH)
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int[] arr=new int[n];
+		for(int i=0;i<=n-1;i++)
+		{
+		    arr[i]=sc.nextInt();
+		}
+		int searchElement=sc.nextInt();
+		int start=0;
+		int end=n-1;
+		while(start<=end)
+		{
+		    int middleIndex=(start+end)/2;
+		    if(arr[middleIndex]==searchElement)
+		    {
+		        System.out.println(searchElement + " is found at index "+middleIndex);
+		        return;
+		    }
+		    else if(arr[middleIndex]>searchElement) end=middleIndex-1;
+		    else start=middleIndex+1;
+		}
+		System.out.println("NOT FOUND");
+	}
+}
+
+BINARY SEARCH(RECURSIVE APPROACH):
+
+import java.util.*;
+public class Main
+{
+    static int binarySearch(int[] arr,int searchElement,int start,int end)
+    {
+        if(start>end) return -1;
+        int middleIndex=(start+end)/2;
+	    if(arr[middleIndex]==searchElement) return middleIndex;
+	    else if(arr[middleIndex]>searchElement) return binarySearch(arr,searchElement,start,middleIndex-1);
+	    else return binarySearch(arr,searchElement,middleIndex+1,end);
+    }
+    //BINARY SEARCH---->Only for Sorted Array.(RECURSIVE APPROACH)
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int[] arr=new int[n];
+		for(int i=0;i<=n-1;i++)
+		{
+		    arr[i]=sc.nextInt();
+		}
+		int searchElement=sc.nextInt();
+		System.out.println(binarySearch(arr,searchElement,0,n-1));
+	}
+}
+SELECTION SORT:
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        for(int i=0;i<=n-2;i++)
+        {
+            int min=arr[i];
+            int minIndex=i;
+            for(int j=i;j<=n-1;j++)
+            {
+                if(arr[j]<min)
+                {
+                    min=arr[j];
+                    minIndex=j;
+                }
+            }
+            if(i!=minIndex){
+                int temp=arr[i];
+                arr[i]=arr[minIndex];
+                arr[minIndex]=temp;
+            }
+        }
+        System.out.println(Arrays.toString(arr));
+	}
+}
+BUBBLE SORT:
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        for(int i=0;i<=n-2;i++)
+        {
+            int swap=0;
+            for(int j=0;j<=n-2-i;j++)
+            {
+                if(arr[j]>arr[j+1])
+                {
+                    int temp=arr[j];
+                    arr[j]=arr[j+1];
+                    arr[j+1]=temp;
+                    swap=1;
+                }
+            }
+            System.out.println(Arrays.toString(arr));
+            if(swap==0) break;
+        }
+        System.out.println(Arrays.toString(arr));
+	}
+}
+MERGE SORT:
+
+import java.util.*;
+public class Main
+{
+    static void mergesort(int[] arr)
+    {
+        //Base case
+        if(arr.length==1) return;
+        int mid=(0+(arr.length-1))/2;
+        int[] left=Arrays.copyOfRange(arr,0,mid+1);
+        int[] right=Arrays.copyOfRange(arr,mid+1,arr.length);   
+        mergesort(left);
+        mergesort(right);
+        int i=0;
+        int j=0;
+        int k=0;
+        while(i<=left.length-1 && j<=right.length-1)
+        {
+            if(left[i]<right[j])
+            {
+                arr[k]=left[i];
+                i++;
+            }
+            else{
+                arr[k]=right[j];
+                j++;
+            }
+            k++;
+        }
+        //Remaining Left Array Element
+        while(i<=left.length-1)
+        {
+            arr[k]=left[i];
+            k++;
+            i++;
+        }
+        //Remaining Right Array Element
+        while(j<=right.length-1)
+        {
+            arr[k]=right[j];
+            k++;
+            j++;
+        }
+    }
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        mergesort(arr);
+        System.out.println(Arrays.toString(arr));
+	}
+}
+QUICK SORT:
+
+import java.util.*;
+public class Main
+{
+    static void quicksort(int[] arr,int low,int high)
+    {
+        if(low<high){
+            int pivotIndex=partition(arr,low,high);
+            quicksort(arr,low,pivotIndex-1);
+            quicksort(arr,pivotIndex+1,high);
+        }
+    }
+    static int partition(int[] arr,int low,int high)
+    {
+        int i=low-1;
+        int pivot=arr[high];
+        for(int j=low;j<high;j++)
+        {
+            if(arr[j]<pivot)
+            {
+                //increment i;
+                i++;
+                //swap ith index and jth index value
+                if(i!=j)
+                {
+                    int temp=arr[i];
+                    arr[i]=arr[j];
+                    arr[j]=temp;
+                }
+            }
+        }
+        //swap (i+1) index and pivot(high).
+        if(high!=(i+1))
+        {
+            int temp=arr[i+1];
+            arr[i+1]=arr[high];
+            arr[high]=temp;
+        }
+        return i+1;
+    }
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        quicksort(arr,0,arr.length-1);
+        System.out.println(Arrays.toString(arr));
+	}
+}
+INSERTION SORT:
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int[] arr=new int[n];
+		for(int i=0;i<=n-1;i++)
+		{
+		    arr[i]=sc.nextInt();
+		}
+		for(int i=1;i<n;i++)
+		{
+		    int key=arr[i];
+		    int j=i-1;
+		    while(j>=0 && arr[j]>key)
+		    {
+		        arr[j+1]=arr[j];
+		        j--;
+		    }
+		    arr[j+1]=key;
+		}
+		System.out.println(Arrays.toString(arr));
+	}
+}
